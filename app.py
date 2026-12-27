@@ -77,6 +77,14 @@ def clean_product_name(val):
             return int(m_slash.group(1))
         return 1
 
+    # 🚀 태블릿 모니터 거치대 감지 규칙 추가 (스마트폰 '폴드' 패턴보다 먼저 검사)
+    if '태블릿' in s and '모니터' in s and '거치대' in s:
+        qty = extract_qty(s) * multiplier
+        res = f"태블릿 모니터 거치대[{qty}]" if qty > 1 else "태블릿 모니터 거치대"
+        if has_film: res += " +필름"
+        if '택배' in s or '택배배송' in s: res += " 택배"
+        return res
+
     target_texts = [s]
     if '모델선택_' in s: target_texts.insert(0, s.split('모델선택_')[-1])
     if '모델선택:' in s: target_texts.insert(0, s.split('모델선택:')[-1])
